@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>glyphload</title>
+<meta name="claude:search" content="Página de glyphload, una librería de loaders de texto animado. Permite configurar texto, fuente, posición y animación, verlos en dispositivos simulados y copiar o descargar los pasos de integración.">
+<style>
+:root{--n:#FF661F;--a:#1D426C;--g:#393D42;--w:#FFFFFF;--s:#f3f5f8;--l:#d5dbe3}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:system-ui,sans-serif;background:var(--w);color:var(--g);line-height:1.5}
+header{background:var(--a);color:var(--w);padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header svg{width:44px;height:44px;background:var(--w);border-radius:50%;padding:2px}
+header h1{font-size:1.4rem;margin:0;flex:1}
+nav{display:flex;gap:14px;flex-wrap:wrap;width:100%}
+nav a{color:var(--w);text-decoration:none;font-size:.9rem}
+main{max-width:1100px;margin:0 auto;padding:16px}
+section{margin:0 0 32px}
+h2{color:var(--a);border-bottom:3px solid var(--n);padding-bottom:4px}
+.tool{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.tool{grid-template-columns:400px minmax(0,1fr);align-items:start}.view{position:sticky;top:12px}}
+.view{min-width:0}
+details.group{border:1px solid var(--l);border-radius:10px;margin-bottom:10px;background:var(--s)}
+details.group>summary{padding:10px 12px;font-weight:700;color:var(--a);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:0 12px 12px}
+label{display:grid;gap:3px;font-size:.8rem;align-content:start}
+.full{grid-column:1/-1}
+input,select{font:inherit;font-size:.9rem;padding:8px;border:1px solid var(--l);border-radius:8px;width:100%;background:var(--w);color:var(--g);min-width:0}
+input[type=color]{height:40px;padding:4px}
+button,.btn{font:inherit;font-size:.9rem;font-weight:600;background:var(--a);color:var(--w);border:0;border-radius:8px;padding:9px 13px;cursor:pointer;text-decoration:none;display:inline-block}
+button.alt{background:var(--w);color:var(--a);border:1px solid var(--a)}
+button.cta{background:var(--n)}
+button[aria-pressed=true]{background:var(--n);border-color:var(--n);color:var(--w)}
+button:disabled{opacity:.5;cursor:default}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+#frameBox{position:relative;overflow:hidden;margin:0 auto;border:10px solid var(--g);border-radius:26px;background:var(--w)}
+#frameBox.desk{border-width:22px 8px 8px;border-radius:10px}
+iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0}
+.note{background:#fff1e8;border-left:4px solid var(--n);padding:8px 12px;border-radius:4px;font-size:.85rem}
+pre{background:var(--g);color:var(--w);padding:12px;border-radius:8px;overflow:auto;font-size:.8rem;margin:8px 0}
+ol.steps{list-style:none;padding:0}
+ol.steps li{border:1px solid var(--l);border-radius:10px;padding:10px 12px;margin-bottom:10px}
+.head{display:flex;gap:10px;align-items:center}
+.head input{width:20px;height:20px;flex:none;accent-color:var(--n)}
+.head strong{flex:1}
+li.done{background:var(--s);border-color:var(--n)}
+li.done .head strong{text-decoration:line-through;opacity:.6}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+td,th{border-bottom:1px solid var(--l);padding:6px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+footer{background:var(--g);color:var(--w);padding:20px 16px;text-align:center;font-size:.85rem}
+</style></head><body>
+<header>__LOGO__<h1>glyphload</h1><span id="coffee"></span>
+<nav><a href="#configurador">Configurador</a><a href="#pasos">Instrucciones</a><a href="#docs">Documentación</a><a href="#proyecto">Proyecto</a></nav></header>
+<main>
+<p>Loaders de texto animado para que tus procesos largos no parezcan congelados.</p>
+<section id="configurador"><h2>Configurador</h2>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<details class="group" open><summary>1. Tu proyecto</summary><div class="grid">
+<label>Tipo<select name="kind"><option value="webapp">App web</option><option value="site">Página web</option><option value="mobile">App móvil</option></select></label>
+<label>Lenguaje<select name="lang"><option value="js">JavaScript</option><option value="ts">TypeScript</option><option value="react">React</option><option value="vue">Vue</option><option value="angular">Angular</option><option value="svelte">Svelte</option><option disabled>Python (próximamente)</option><option disabled>Swift (próximamente)</option><option disabled>Kotlin (próximamente)</option><option disabled>Flutter (próximamente)</option></select></label>
+<label class="full">Estilos<select name="lib"><option value="css">CSS puro</option><option value="tailwind">Tailwind</option><option value="pico">Pico CSS</option><option value="water">Water.css</option><option value="simple">Simple.css</option><option value="sd">Style Dictionary</option><option value="openprops">Open Props</option><option value="cva">CVA</option><option value="ve">Vanilla Extract</option><option value="panda">Panda CSS</option></select></label>
+<p class="note full" id="mobileNote" hidden>glyphload usa el DOM: en móvil funciona en PWA, Ionic o Capacitor, no en componentes nativos.</p>
+</div></details>
+<details class="group" open><summary>2. Texto y animación</summary><div class="grid">
+<label class="full">Texto<input name="text" value="Cargando tus datos…"></label>
+<label class="full">Animación<select name="animation"><option value="typewriter">Typewriter</option><option value="celebration">Celebration of Letters</option><option value="pulsing">Pulsing Text</option><option value="shower">Shower of Letters</option><option value="mysterious">Mysterious Text</option><option value="chameleon">Chameleonic Text</option><option value="protagonist">Text as Protagonist</option></select></label>
+<label>Ciclo<select name="mode"><option value="loop">Bucle</option><option value="track">Pista</option></select></label>
+<label>Dirección<select name="direction"><option value="normal">Normal</option><option value="reverse">Inversa</option></select></label>
+<label>Velocidad<input type="range" name="speed" min="0.25" max="3" step="0.25" value="1"></label>
+<label>Transición (pausa ms)<input type="number" name="delay" value="400" min="0" step="100"></label>
+<label class="full">Colores de Chameleonic (separados por coma)<input name="colors" value="#FF661F, #1D426C, #393D42"></label>
+</div></details>
+<details class="group"><summary>3. Fuente</summary><div class="grid">
+<label class="full">Origen<select name="fontMode"><option value="system">La del proyecto</option><option value="link">Por enlace</option><option value="embed">Embebida (archivo)</option></select></label>
+<label class="full" data-font="link embed">Nombre de la familia<input name="family" value="Lobster"></label>
+<label class="full" data-font="link">Enlace (Google Fonts o archivo de fuente)<input name="url" value="https://fonts.googleapis.com/css2?family=Lobster&display=swap"></label>
+<p class="full" id="fontStatus" role="status" style="margin:0;font-size:.85rem"></p>
+<label class="full" data-font="embed">Archivo woff, woff2, ttf u otf<input type="file" id="file" accept=".woff,.woff2,.ttf,.otf"></label>
+</div></details>
+<details class="group"><summary>4. Diseño del texto</summary><div class="grid">
+<label>Color (nombre, hex, rgb)<input name="color" value="#1D426C"></label>
+<label>Selector de color<input type="color" id="picker" value="#1d426c"></label>
+<label>Tamaño<input type="number" name="size" value="28" min="0.1" step="any"></label>
+<label>Unidad<select name="unit"><option>px</option><option>rem</option><option>em</option></select></label>
+<label>font-weight<select name="fontWeight"><option>100</option><option>200</option><option>300</option><option>400</option><option>500</option><option>600</option><option selected>700</option><option>800</option><option>900</option></select></label>
+<label>font-style<select name="fontStyle"><option>normal</option><option>italic</option><option>oblique</option></select></label>
+<label>text-align<select name="textAlign"><option>left</option><option selected>center</option><option>right</option><option>justify</option></select></label>
+<label>Alineación vertical<select name="valign"><option value="flex-start">top</option><option value="center" selected>middle</option><option value="flex-end">bottom</option></select></label>
+<label>text-decoration<select name="textDecoration"><option>none</option><option>underline</option><option>line-through</option></select></label>
+<label>text-transform<select name="textTransform"><option>none</option><option>uppercase</option><option>lowercase</option><option>capitalize</option></select></label>
+<label>line-height<input name="lineHeight" placeholder="1.5"></label>
+<label>letter-spacing<input name="letterSpacing" placeholder="2px"></label>
+<label>word-spacing<input name="wordSpacing" placeholder="4px"></label>
+<label>text-indent<input name="textIndent" placeholder="1em"></label>
+<label>white-space<select name="whiteSpace"><option value="">normal</option><option>nowrap</option><option>pre-wrap</option></select></label>
+<label>overflow-wrap<select name="overflowWrap"><option value="">normal</option><option>break-word</option><option>anywhere</option></select></label>
+<label class="full">text-shadow<input name="textShadow" placeholder="2px 2px 4px rgb(0 0 0 / .3)"></label>
+</div></details>
+<details class="group"><summary>5. Posición y responsividad</summary><div class="grid">
+<label class="full">Posición<select name="position"><option value="center">Contenido (centrado)</option><option value="header">Header</option><option value="button">Botón</option><option value="popup">Pop-up</option><option value="toast">Esquina inferior</option><option value="screen">Pantalla completa</option></select></label>
+<label>Tamaño<select name="fluid"><option value="">Fijo</option><option value="1">Responsivo</option></select></label>
+<label>Visible en<select name="only"><option value="">Todos</option><option value="mobile">Solo móvil (&lt;768px)</option><option value="desktop">Solo escritorio (≥768px)</option></select></label>
+</div></details>
+</form>
+<div class="view">
+<div class="bar" id="devices"><button type="button" data-d="phone" aria-pressed="true">Móvil vertical</button><button type="button" class="alt" data-d="land">Móvil horizontal</button><button type="button" class="alt" data-d="tablet">Tablet</button><button type="button" class="alt" data-d="desk">Escritorio</button></div>
+<div id="frameBox"><iframe id="frame" title="Vista previa"></iframe></div>
+<div class="bar" style="margin-top:10px;justify-content:center"><button type="button" class="cta" id="sim">Simular carga de 4 s</button></div>
+</div></div></section>
+<section id="pasos"><h2>Instrucciones</h2>
+<p class="note">glyphload todavía no está publicada en npm: el paso de instalación usa la carpeta del repositorio.</p>
+<div class="bar"><button type="button" id="dl">Descargar .md</button><button type="button" class="alt" id="all">Ocultar todas</button><span id="count"></span></div>
+<p id="msg" role="status"></p>
+<ol class="steps" id="steps"></ol></section>
+<section id="docs"><h2>Documentación</h2>
+<table><tr><th>Opción</th><th>Qué hace</th></tr>
+<tr><td>text</td><td>Texto Unicode a animar (la fuente debe incluir sus caracteres)</td></tr>
+<tr><td>animation</td><td>typewriter, celebration, pulsing, shower, mysterious, chameleon, protagonist</td></tr>
+<tr><td>mode</td><td>loop repite; track avanza una vez con la carga</td></tr>
+<tr><td>speed, duration, delay</td><td>Ritmo del bucle</td></tr>
+<tr><td>direction</td><td>normal o reverse</td></tr>
+<tr><td>colors</td><td>Colores de chameleon</td></tr>
+<tr><td>estimate</td><td>Duración estimada en pista sin progreso real</td></tr>
+<tr><td>font, style</td><td>Fuente externa y estilos de texto</td></tr>
+<tr><td>setProgress, done, update, destroy</td><td>Control del loader en ejecución</td></tr></table>
+<h3>Ejemplo: progreso real de una descarga</h3>
+<pre>const loader = glyphload('#zona', { mode: 'track', text: 'Subiendo' });
+xhr.upload.onprogress = (e) => loader.setProgress(e.loaded / e.total);
+xhr.onload = async () => { await loader.done(); loader.destroy(); };</pre></section>
+<section id="proyecto"><h2>Proyecto</h2>
+<p><strong>Versión 0.1.0.</strong> Código abierto con licencia MIT. Se aceptan cambios y mejoras mediante pull requests; consulta CONTRIBUTING.md.</p>
+<p id="links"></p>
+<p><strong>Agradecimientos:</strong> a quienes prueben, reporten errores y contribuyan.</p></section>
+</main>
+<footer>glyphload · MIT</footer>
+<script type="text/plain" id="lib">__BUNDLE__</script>
+<script>__APP__</script>
+</body></html>

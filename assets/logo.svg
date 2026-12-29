@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="500" height="500" viewBox="0 0 500 500">
+<path fill="#1D426C" stroke="#1D426C" stroke-width="30" stroke-miterlimit="10" d="M250,20C376.5,20,480,123.5,480,250C480,376.5,376.5,480,250,480C123.5,480,20,376.5,20,250C20,123.5,123.5,20,250,20" stroke-linecap="round"/>
+<path fill="#FFFFFF" d="M250,125C318.75,125,375,181.25,375,250C375,318.75,318.75,375,250,375C181.25,375,125,318.75,125,250C125,181.25,181.25,125,250,125Z"/>
+<path fill="#FF661F" stroke="#FF661F" stroke-width="30" stroke-miterlimit="10" d="M480,249.96C480,249.96,479.79,260.02,479.79,260.02C477.9,307.02,459.35,361.43,419.68,404.83C346.17,485.27,254.32,479.93,254.32,479.93L250,479.96L250,249.97L480,249.96Z" stroke-linecap="round"/>
+<path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" d="M247.33,226.58L227.32,226.58L227.32,506.58L247.33,506.58Z"/>
+<path fill="#FFFFFF" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" d="M513.05,246.59L513.05,226.58L233.05,226.58L233.05,246.59Z"/>
+</svg>
